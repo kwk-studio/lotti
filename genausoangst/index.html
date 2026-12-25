@@ -30,11 +30,8 @@ li{border-bottom:1px solid var(--linie)}
 li a{display:flex;align-items:center;justify-content:space-between;min-height:62px;color:var(--hell);text-decoration:none;font-size:18px;transition:padding .18s,color .18s}
 li a span{font-size:14px;color:#05080a;background:var(--neon);padding:8px 14px}
 li a:hover{color:var(--neon);padding-left:6px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
-.warte{margin:20px 22px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--stahl)}
-.warte[hidden]{display:none}
+a:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 .credit{margin:16px 22px 0;font-size:12px;color:#7f959c}
-button{font:inherit;color:var(--hell);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;white-space:nowrap}
 @media(min-width:700px){body{align-items:center}main{padding:32px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -48,10 +45,6 @@ button{font:inherit;color:var(--hell);background:none;border:0;text-decoration:u
   </div>
   <p class="namen"><strong>verifiziert</strong> feat. Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1</p>
   <ul id="dienste"></ul>
-  <div class="warte" id="warte" hidden>
-    <span>Weiter zu Spotify in <span id="sek">5</span></span>
-    <button type="button" id="bleib">Hier bleiben</button>
-  </div>
   <p class="credit">Foto: @duanataru</p>
 </main>
 <script>
@@ -61,8 +54,7 @@ const DIENSTE=[
   {id:'apple',name:'Apple Music',url:'https://music.apple.com/us/album/ich-hab-genauso-angst-wie-du-feat-emma-rose-katanna/6848562829?l=de&ls=1'},
   {id:'deezer',name:'Deezer',url:'https://www.deezer.com/de/album/1171951452'},
 ];
-const LEERLAUF={dienst:'spotify',sekunden:5};
-const MERK='kwk-dienst', BESUCH='kwk-weitergeleitet';
+const MERK='kwk-dienst-v2', BESUCH='kwk-weitergeleitet';
 const lies=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};
 const merk=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
 const dienst=id=>DIENSTE.find(d=>d.id===id);
@@ -71,28 +63,17 @@ const liste=document.getElementById('dienste');
 for(const d of DIENSTE){
   const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
   a.href=d.url;a.append(d.name);s.textContent='Anhören';a.append(s);
-  a.addEventListener('click',()=>{stopp();merk(localStorage,MERK,d.id);merk(sessionStorage,BESUCH,'1')});
+  a.addEventListener('click',()=>{merk(localStorage,MERK,d.id);merk(sessionStorage,BESUCH,'1')});
   li.append(a);liste.append(li);
 }
 
-const box=document.getElementById('warte'),sek=document.getElementById('sek');
-let uhr;
-function stopp(){clearInterval(uhr);box.hidden=true}
 function weiter(d){merk(sessionStorage,BESUCH,'1');location.replace(d.url)}
 
-// Pro Besuch höchstens eine automatische Weiterleitung: Wer zurückkommt, kann in Ruhe auswählen.
+// Nur wer schon einmal selbst gewählt hat, landet direkt bei seinem Dienst, höchstens einmal pro Besuch.
 if(!lies(sessionStorage,BESUCH)){
   const lieblings=dienst(lies(localStorage,MERK));
   if(lieblings) weiter(lieblings);
-  else{
-    let rest=LEERLAUF.sekunden;
-    box.hidden=false;
-    uhr=setInterval(()=>{rest--;sek.textContent=rest;if(rest<=0){clearInterval(uhr);weiter(dienst(LEERLAUF.dienst))}},1000);
-    for(const e of ['pointerdown','keydown','wheel','touchmove']) addEventListener(e,stopp,{once:true,passive:true});
-  }
 }
-document.getElementById('bleib').addEventListener('click',stopp);
-addEventListener('pageshow',e=>{if(e.persisted)stopp()});
 </script>
 </body>
 </html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ich hab genauso angst wie du (remix) – jetzt hören</title>
+<meta name="description" content="verifiziert, Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1. Such dir deinen Streamingdienst aus.">
+<meta name="theme-color" content="#070b0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ich hab genauso angst wie du (remix)">
+<meta property="og:description" content="verifiziert, Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1">
+<meta property="og:image" content="https://lotti.kwk-studio.com/genausoangst/vorschau.jpg">
+<meta property="og:url" content="https://lotti.kwk-studio.com/genausoangst/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="cover.jpg">
+<style>
+:root{--grund:#070b0d;--stahl:#9fb6bd;--hell:#e9f1f3;--linie:#2b3a40;--neon:#d5f3fa}
+*{box-sizing:border-box;margin:0}
+html{background:var(--grund);color:var(--hell);font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;justify-content:center}
+main{width:100%;max-width:440px;overflow:hidden;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.foto{display:block;width:100%;height:clamp(250px,48svh,440px);object-fit:cover;object-position:46% 12%;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.cover{width:92px;height:92px;flex:none;border:1px solid var(--linie)}
+.kopf{padding:0 22px;margin-top:-46px;position:relative;display:flex;gap:16px;align-items:flex-end}
+h1{display:inline;font-size:18px;font-weight:400;line-height:1.9;background:#05080a;border:1px solid var(--stahl);padding:5px 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.namen{margin:16px 22px 0;font-size:15px;line-height:1.55;color:var(--stahl);text-wrap:pretty}
+.namen strong{color:var(--hell);font-weight:400}
+ul{list-style:none;padding:0;margin:18px 22px 0;border-top:1px solid var(--linie)}
+li{border-bottom:1px solid var(--linie)}
+li a{display:flex;align-items:center;justify-content:space-between;min-height:62px;color:var(--hell);text-decoration:none;font-size:18px;transition:padding .18s,color .18s}
+li a span{font-size:14px;color:#05080a;background:var(--neon);padding:8px 14px}
+li a:hover{color:var(--neon);padding-left:6px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.warte{margin:20px 22px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--stahl)}
+.warte[hidden]{display:none}
+.credit{margin:16px 22px 0;font-size:12px;color:#7f959c}
+button{font:inherit;color:var(--hell);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;white-space:nowrap}
+@media(min-width:700px){body{align-items:center}main{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <img class="foto" src="lotti.jpg" width="1440" height="1080" alt="Lotti mit langen dunklen Haaren, Silberschmuck und gehäkeltem Oberteil">
+  <div class="kopf">
+    <img class="cover" src="cover.jpg" width="92" height="92" alt="Cover: ein Schlüsselbund vor einer Rolltreppe und einer dunklen Tiefgarage">
+    <div><h1>ich hab genauso angst wie du (remix)</h1></div>
+  </div>
+  <p class="namen"><strong>verifiziert</strong> feat. Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1</p>
+  <ul id="dienste"></ul>
+  <div class="warte" id="warte" hidden>
+    <span>Weiter zu Spotify in <span id="sek">5</span></span>
+    <button type="button" id="bleib">Hier bleiben</button>
+  </div>
+  <p class="credit">Foto: @duanataru</p>
+</main>
+<script>
+// Reihenfolge = Anzeige. Weitere Dienste nur mit echtem Link zu genau diesem Remix eintragen.
+const DIENSTE=[
+  {id:'spotify',name:'Spotify',url:'https://open.spotify.com/album/66dastklpwRFHSaFweSEcA'},
+  {id:'apple',name:'Apple Music',url:'https://music.apple.com/us/album/ich-hab-genauso-angst-wie-du-feat-emma-rose-katanna/6848562829?l=de&ls=1'},
+  {id:'deezer',name:'Deezer',url:'https://www.deezer.com/de/album/1171951452'},
+];
+const LEERLAUF={dienst:'spotify',sekunden:5};
+const MERK='kwk-dienst', BESUCH='kwk-weitergeleitet';
+const lies=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};
+const merk=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
+const dienst=id=>DIENSTE.find(d=>d.id===id);
+
+const liste=document.getElementById('dienste');
+for(const d of DIENSTE){
+  const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
+  a.href=d.url;a.append(d.name);s.textContent='Anhören';a.append(s);
+  a.addEventListener('click',()=>{stopp();merk(localStorage,MERK,d.id);merk(sessionStorage,BESUCH,'1')});
+  li.append(a);liste.append(li);
+}
+
+const box=document.getElementById('warte'),sek=document.getElementById('sek');
+let uhr;
+function stopp(){clearInterval(uhr);box.hidden=true}
+function weiter(d){merk(sessionStorage,BESUCH,'1');location.replace(d.url)}
+
+// Pro Besuch höchstens eine automatische Weiterleitung: Wer zurückkommt, kann in Ruhe auswählen.
+if(!lies(sessionStorage,BESUCH)){
+  const lieblings=dienst(lies(localStorage,MERK));
+  if(lieblings) weiter(lieblings);
+  else{
+    let rest=LEERLAUF.sekunden;
+    box.hidden=false;
+    uhr=setInterval(()=>{rest--;sek.textContent=rest;if(rest<=0){clearInterval(uhr);weiter(dienst(LEERLAUF.dienst))}},1000);
+    for(const e of ['pointerdown','keydown','wheel','touchmove']) addEventListener(e,stopp,{once:true,passive:true});
+  }
+}
+document.getElementById('bleib').addEventListener('click',stopp);
+addEventListener('pageshow',e=>{if(e.persisted)stopp()});
+</script>
+</body>
+</html>

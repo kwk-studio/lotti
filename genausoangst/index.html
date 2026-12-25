@@ -51,28 +51,17 @@ a:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 // Reihenfolge = Anzeige. Weitere Dienste nur mit echtem Link zu genau diesem Remix eintragen.
 const DIENSTE=[
   {id:'spotify',name:'Spotify',url:'https://open.spotify.com/album/66dastklpwRFHSaFweSEcA'},
-  {id:'apple',name:'Apple Music',url:'https://music.apple.com/us/album/ich-hab-genauso-angst-wie-du-feat-emma-rose-katanna/6848562829?l=de&ls=1'},
+  // Erst einblenden, wenn die Seite dort online ist:
+  // {id:'apple',name:'Apple Music',url:'https://music.apple.com/us/album/ich-hab-genauso-angst-wie-du-feat-emma-rose-katanna/6848562829?l=de&ls=1'},
   {id:'deezer',name:'Deezer',url:'https://www.deezer.com/de/album/1171951452'},
+  {id:'ytmusic',name:'YouTube Music',url:'https://music.youtube.com/watch?v=CnxUAuP3CSc'},
 ];
-const MERK='kwk-dienst-v2', BESUCH='kwk-weitergeleitet';
-const lies=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};
-const merk=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
-const dienst=id=>DIENSTE.find(d=>d.id===id);
 
 const liste=document.getElementById('dienste');
 for(const d of DIENSTE){
   const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
   a.href=d.url;a.append(d.name);s.textContent='Anhören';a.append(s);
-  a.addEventListener('click',()=>{merk(localStorage,MERK,d.id);merk(sessionStorage,BESUCH,'1')});
   li.append(a);liste.append(li);
-}
-
-function weiter(d){merk(sessionStorage,BESUCH,'1');location.replace(d.url)}
-
-// Nur wer schon einmal selbst gewählt hat, landet direkt bei seinem Dienst, höchstens einmal pro Besuch.
-if(!lies(sessionStorage,BESUCH)){
-  const lieblings=dienst(lies(localStorage,MERK));
-  if(lieblings) weiter(lieblings);
 }
 </script>
 </body>

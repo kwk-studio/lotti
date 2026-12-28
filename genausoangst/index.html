@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ich hab genauso angst wie du (remix) – jetzt hören</title>
 <meta name="description" content="verifiziert, Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1. Such dir deinen Streamingdienst aus.">
-<meta name="theme-color" content="#070b0d">
+<meta name="theme-color" content="#0C0507">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ich hab genauso angst wie du (remix)">
 <meta property="og:description" content="verifiziert, Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1">
@@ -13,35 +13,60 @@
 <meta property="og:url" content="https://lotti.kwk-studio.com/genausoangst/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="cover.jpg">
+<link rel="preload" href="../schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--grund:#070b0d;--stahl:#9fb6bd;--hell:#e9f1f3;--linie:#2b3a40;--neon:#d5f3fa}
+@font-face{font-family:Archivo;src:url(../schrift/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../schrift/instrument-serif.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{--ow:#F2F4F5;--ink:#0C0507;--kh:#BDB2B5;--kante:rgba(226,233,238,.2);
+--ring:conic-gradient(from 215deg,#fff,#6b7379 16%,#22272a 30%,#aeb7bd 44%,#fff 52%,#596066 66%,#1b1f22 80%,#c9d0d5 92%,#fff)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--grund);color:var(--hell);font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+html{background:var(--ink);color:var(--ow);font-family:Archivo,Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100svh;display:flex;justify-content:center}
-main{width:100%;max-width:440px;overflow:hidden;padding-bottom:max(28px,env(safe-area-inset-bottom))}
-.foto{display:block;width:100%;height:clamp(250px,48svh,440px);object-fit:cover;object-position:46% 12%;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
-.cover{width:92px;height:92px;flex:none;border:1px solid var(--linie)}
-.kopf{padding:0 22px;margin-top:-46px;position:relative;display:flex;gap:16px;align-items:flex-end}
-h1{display:inline;font-size:18px;font-weight:400;line-height:1.9;background:#05080a;border:1px solid var(--stahl);padding:5px 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.namen{margin:16px 22px 0;font-size:15px;line-height:1.55;color:var(--stahl);text-wrap:pretty}
-.namen strong{color:var(--hell);font-weight:400}
-ul{list-style:none;padding:0;margin:18px 22px 0;border-top:1px solid var(--linie)}
-li{border-bottom:1px solid var(--linie)}
-li a{display:flex;align-items:center;justify-content:space-between;min-height:62px;color:var(--hell);text-decoration:none;font-size:18px;transition:padding .18s,color .18s}
-li a span{font-size:14px;color:#05080a;background:var(--neon);padding:8px 14px}
-li a:hover{color:var(--neon);padding-left:6px}
-a:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
-.credit{margin:16px 22px 0;font-size:12px;color:#7f959c}
-@media(min-width:700px){body{align-items:center}main{padding:32px 0}}
+.milch{position:fixed;inset:-60px;z-index:-1;background:var(--ink);overflow:hidden}
+.milch::before{content:"";position:absolute;inset:0;background:url(lotti.jpg) 46% 20%/cover;filter:blur(44px) saturate(.8);opacity:.55}
+.milch::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 46% at 88% 48%,rgba(110,28,48,.62),transparent 72%),radial-gradient(90% 44% at 4% 88%,rgba(92,24,42,.66),transparent 72%),rgba(16,6,9,.72)}
+main{width:100%;max-width:460px;padding:0 16px max(24px,env(safe-area-inset-bottom))}
+.foto{display:block;width:calc(100% + 32px);max-width:none;height:clamp(310px,46svh,440px);margin:0 -16px;object-fit:cover;object-position:44% 0;--m:linear-gradient(180deg,#000 0,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.kopf{position:relative;display:flex;gap:14px;align-items:flex-end;margin:-96px 4px 0}
+.cover{flex:none;width:88px;height:88px;border-radius:14px;border:1px solid var(--kante);box-shadow:0 14px 30px -12px #000}
+h1{font-weight:900;font-stretch:75%;font-size:clamp(28px,9.3vw,42px);line-height:.92;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+h1 em{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-stretch:normal;text-transform:none;letter-spacing:0;font-size:24px;line-height:1.1;margin-top:5px;color:#dccfd3}
+.namen{margin:16px 4px 0;font-size:15px;line-height:1.5;color:var(--kh);text-wrap:pretty}
+.namen strong{color:var(--ow);font-weight:700}
+ul{position:relative;list-style:none;padding:7px;margin:18px 0 0;border-radius:22px;background:rgba(150,84,102,.17);-webkit-backdrop-filter:blur(26px) brightness(1.12);backdrop-filter:blur(26px) brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 50px -24px #000}
+ul::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(150,160,167,.18) 24%,rgba(150,160,167,.12) 62%,rgba(235,241,245,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+li+li{margin-top:2px}
+li a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 8px 8px 14px;border-radius:16px;color:var(--ow);text-decoration:none;font-size:18px;font-weight:700;transition:background .18s}
+li a span{font-size:14px;font-weight:500;padding:10px 16px;border:2px solid transparent;border-radius:99px;background:linear-gradient(#3a1720,#16070b) padding-box,var(--ring) border-box}
+li a:hover,li a:active{background:rgba(190,110,130,.2)}
+li a:hover span,li a:active span{background:linear-gradient(165deg,#fff,#cfd6db 38%,#8f989f 58%,#eef2f4) padding-box,var(--ring) border-box;color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
+.credit{margin:18px 4px 0;font-size:13px;color:var(--kh)}
+@media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
+@media(min-width:700px){body{align-items:center}main{padding:0 16px 32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.milch::after{background:rgba(20,8,12,.86)}
+.kopf{margin-top:-58px;gap:16px}
+.cover{border-radius:4px}
+h1{font-stretch:normal;font-weight:500;font-size:22px;line-height:1.25;text-transform:none;letter-spacing:0}
+h1 em{display:inline;font-size:1.12em;margin:0;line-height:1}
+.namen strong{font-weight:500}
+ul{padding:0;margin-top:20px;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--kante)}
+ul::before{display:none}
+li{border-bottom:1px solid var(--kante)}
+li+li{margin:0}
+li a{padding:0 4px;border-radius:0;font-weight:500}
+li a:hover,li a:active{background:none}
+li a span,li a:hover span,li a:active span{border:0;padding:9px 15px;background:var(--ow);color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="milch" aria-hidden="true"></div>
 <main>
   <img class="foto" src="lotti.jpg" width="1440" height="1080" alt="Lotti mit langen dunklen Haaren, Silberschmuck und gehäkeltem Oberteil">
   <div class="kopf">
     <img class="cover" src="cover.jpg" width="92" height="92" alt="Cover: ein Schlüsselbund vor einer Rolltreppe und einer dunklen Tiefgarage">
-    <div><h1>ich hab genauso angst wie du (remix)</h1></div>
+    <h1>ich hab genauso angst wie du <em>(remix)</em></h1>
   </div>
   <p class="namen"><strong>verifiziert</strong> feat. Emma Rose, Katanna, Kitana, Lotti, Mathea, Wa22ermann, franz1</p>
   <ul id="dienste"></ul>

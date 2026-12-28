@@ -19,11 +19,11 @@ body{min-height:100svh;display:flex;justify-content:center}
 .milch::before{content:"";position:absolute;inset:0;background:url(../genausoangst/lotti.jpg) 46% 20%/cover;filter:blur(44px) saturate(.8);opacity:.55}
 .milch::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 46% at 88% 48%,rgba(110,28,48,.62),transparent 72%),radial-gradient(90% 44% at 4% 88%,rgba(92,24,42,.66),transparent 72%),rgba(16,6,9,.72)}
 main{width:100%;max-width:460px;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-.leiste{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 14px;font-size:13px}
+.leiste{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 14px;font-size:13px}
 .leiste b{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.leiste span{color:var(--kh)}
-.foto{display:block;width:100%;height:clamp(230px,38svh,360px);object-fit:cover;object-position:46% 10%;border-radius:22px;border:1px solid var(--kante)}
-h1{margin:20px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+.leiste span{color:var(--ow)}
+.foto{display:block;width:calc(100% + 32px);max-width:none;height:clamp(380px,60svh,520px);margin:-52px -16px 0;object-fit:cover;object-position:44% 0;--m:linear-gradient(180deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.36) 9%,#000 24%,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
+h1{position:relative;margin:-92px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
 h1 .name{display:block;color:var(--ow)}
 h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-stretch:normal;text-transform:none;letter-spacing:0;display:block;font-size:24px;line-height:1.1;margin-top:8px;color:#dccfd3;white-space:nowrap}
 .text{margin:8px 4px 0;font-size:15px;line-height:1.45;color:var(--kh);text-wrap:pretty}
@@ -55,6 +55,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
 .fuss{margin:18px 4px 0;font-size:13px;line-height:1.55;color:var(--kh)}
 .fuss a{color:var(--ow)}
+@media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
 @media(min-width:700px){body{align-items:center}main{padding:32px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>

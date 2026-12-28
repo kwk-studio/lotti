@@ -7,9 +7,10 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0C0507">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" href="../schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Archivo;src:url(../schrift/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../schrift/instrument-serif.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 :root{--ow:#F2F4F5;--ink:#0C0507;--kh:#BDB2B5;--kante:rgba(226,233,238,.2);
 --ring:conic-gradient(from 215deg,#fff,#6b7379 16%,#22272a 30%,#aeb7bd 44%,#fff 52%,#596066 66%,#1b1f22 80%,#c9d0d5 92%,#fff)}
 *{box-sizing:border-box;margin:0}
@@ -25,7 +26,7 @@ main{width:100%;max-width:460px;padding:max(16px,env(safe-area-inset-top)) 16px 
 .foto{display:block;width:calc(100% + 32px);max-width:none;height:clamp(380px,60svh,520px);margin:-52px -16px 0;object-fit:cover;object-position:44% 0;--m:linear-gradient(180deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.36) 9%,#000 24%,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
 h1{position:relative;margin:-92px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
 h1 .name{display:block;color:var(--ow)}
-h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-stretch:normal;text-transform:none;letter-spacing:0;display:block;font-size:24px;line-height:1.1;margin-top:8px;color:#dccfd3;white-space:nowrap}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-stretch:normal;text-transform:none;letter-spacing:0;display:block;font-size:24px;line-height:1.1;margin-top:8px;color:#dccfd3;white-space:nowrap}
 .text{margin:8px 4px 0;font-size:15px;line-height:1.45;color:var(--kh);text-wrap:pretty}
 .text:empty{display:none}
 ol{position:relative;list-style:none;padding:7px;margin:18px 0 0;border-radius:22px;background:rgba(150,84,102,.17);-webkit-backdrop-filter:blur(26px) brightness(1.12);backdrop-filter:blur(26px) brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 50px -24px #000}
@@ -58,6 +59,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 @media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
 @media(min-width:700px){body{align-items:center}main{padding:32px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.milch::after{background:rgba(20,8,12,.86)}
+ol{padding:0;margin-top:20px;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--kante)}
+ol::before{display:none}
+li{padding:11px 4px;border-radius:0;border-bottom:1px solid var(--kante)}
+li+li{margin:0}
+li.aktiv{background:none;box-shadow:none}
+.titel{font-weight:500;font-size:18px}
+.knopf{border:0;width:44px;height:44px;background:rgba(242,244,245,.14);color:var(--ow)}
+.aktiv .knopf{background:var(--ow);color:var(--ink)}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(var(--ow),var(--ow)) 0/var(--p) 100% no-repeat rgba(242,244,245,.22)}
+input[type=range]::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5.5px;background:var(--ow)}
 </style>
 </head>
 <body>

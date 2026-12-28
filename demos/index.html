@@ -59,7 +59,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 @media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
 @media(min-width:700px){body{align-items:center}main{padding:32px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.milch::after{background:rgba(20,8,12,.86)}
 ol{padding:0;margin-top:20px;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--kante)}
 ol::before{display:none}
 li{padding:11px 4px;border-radius:0;border-bottom:1px solid var(--kante)}
@@ -94,8 +93,18 @@ const zeit=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).p
 
 const stelle=(r,v)=>{r.value=v;r.style.setProperty('--p',v/10+'%');};
 
+// Kurzer Code im Link: öffnet kurz.bin, darin liegt der lange Schlüssel.
+async function lang(code){
+  const roh=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+  const k=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('lotti-demos'),iterations:600000,hash:'SHA-256'},roh,512);
+  return new TextDecoder().decode(await lade('kurz.bin',{
+    lesen:await crypto.subtle.importKey('raw',k.slice(0,32),'AES-CBC',false,['decrypt']),
+    pruefen:await crypto.subtle.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify'])
+  }));
+}
 async function schluessel(){
-  const roh=location.hash.slice(1);
+  let roh=location.hash.slice(1);
+  if(/^[A-Za-z0-9]{10}$/.test(roh))roh=await lang(roh);
   if(!/^[A-Za-z0-9_-]{43}$/.test(roh))throw new Error('link');
   const b=Uint8Array.from(atob(roh.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const teil=async(name)=>crypto.subtle.digest('SHA-256',new Uint8Array([...b,...new TextEncoder().encode(name)]));

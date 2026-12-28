@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lotti – Demos</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0C0507">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{--ow:#F2F4F5;--ink:#0C0507;--kh:#BDB2B5;--kante:rgba(226,233,238,.2);
+--ring:conic-gradient(from 215deg,#fff,#6b7379 16%,#22272a 30%,#aeb7bd 44%,#fff 52%,#596066 66%,#1b1f22 80%,#c9d0d5 92%,#fff)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color:var(--ow);font-family:Archivo,Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;justify-content:center}
+.milch{position:fixed;inset:-60px;z-index:-1;background:var(--ink);overflow:hidden}
+.milch::before{content:"";position:absolute;inset:0;background:url(../genausoangst/lotti.jpg) 46% 20%/cover;filter:blur(44px) saturate(.8);opacity:.55}
+.milch::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 46% at 88% 48%,rgba(110,28,48,.62),transparent 72%),radial-gradient(90% 44% at 4% 88%,rgba(92,24,42,.66),transparent 72%),rgba(16,6,9,.72)}
+main{width:100%;max-width:460px;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.leiste{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 14px;font-size:13px}
+.leiste b{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.leiste span{color:var(--kh)}
+.foto{display:block;width:100%;height:clamp(230px,38svh,360px);object-fit:cover;object-position:46% 10%;border-radius:22px;border:1px solid var(--kante)}
+h1{margin:20px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+h1 .name{display:block;color:var(--ow)}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-stretch:normal;text-transform:none;letter-spacing:0;display:block;font-size:24px;line-height:1.1;margin-top:8px;color:#dccfd3;white-space:nowrap}
+.text{margin:8px 4px 0;font-size:15px;line-height:1.45;color:var(--kh);text-wrap:pretty}
+.text:empty{display:none}
+ol{position:relative;list-style:none;padding:7px;margin:18px 0 0;border-radius:22px;background:rgba(150,84,102,.17);-webkit-backdrop-filter:blur(26px) brightness(1.12);backdrop-filter:blur(26px) brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 50px -24px #000}
+ol::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(150,160,167,.18) 24%,rgba(150,160,167,.12) 62%,rgba(235,241,245,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+ol:empty{display:none}
+li{padding:10px;border-radius:16px}
+li+li{margin-top:2px}
+li.aktiv{background:rgba(190,110,130,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.zeile{display:flex;align-items:center;gap:12px}
+.nr{flex:none;width:22px;font-size:13px;color:var(--kh);font-variant-numeric:tabular-nums}
+.knopf{order:3;flex:none;width:46px;height:46px;border:2px solid transparent;border-radius:50%;background:linear-gradient(#3a1720,#16070b) padding-box,var(--ring) border-box;color:var(--ow);display:grid;place-items:center;cursor:pointer}
+.knopf svg{width:17px;height:17px;fill:currentColor}
+.aktiv .knopf{background:linear-gradient(165deg,#fff,#cfd6db 38%,#8f989f 58%,#eef2f4) padding-box,var(--ring) border-box;color:var(--ink)}
+.knopf:disabled{background:rgba(214,224,231,.12);color:var(--kh);cursor:default}
+.titel{flex:1;min-width:0;font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.titel small{display:block;font-size:13px;font-weight:400;color:var(--kh);margin-top:3px}
+.zeit{font-size:13px;color:var(--kh);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{--p:0%;display:none;-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:4px 0 -4px;background:none;cursor:pointer}
+.aktiv input[type=range]{display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(#fff,#a3acb3) 0/var(--p) 100% no-repeat rgba(214,224,231,.24)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:linear-gradient(160deg,#fff,#8f989f 55%,#e6ebee)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(246,245,243,.28)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--ow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ow)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
+.fuss{margin:18px 4px 0;font-size:13px;line-height:1.55;color:var(--kh)}
+.fuss a{color:var(--ow)}
+@media(min-width:700px){body{align-items:center}main{padding:32px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="milch" aria-hidden="true"></div>
+<main>
+  <div class="leiste"><b>KWK Studio</b><span>[ Vertraulich ]</span></div>
+  <img class="foto" src="../genausoangst/lotti.jpg" width="1440" height="1080" alt="Lotti mit langen dunklen Haaren, Silberschmuck und gehäkeltem Oberteil">
+  <h1><span class="name">Lotti</span> <em>unmastered demos.</em></h1>
+  <p class="text" id="text" role="status">Songs werden geladen …</p>
+  <ol id="liste"></ol>
+  <p class="fuss">Unveröffentlicht. Bitte nicht weitergeben.<br><a href="mailto:hello@kwk-studio.com">hello@kwk-studio.com</a></p>
+</main>
+<script>
+// Songs und Titel liegen nur verschlüsselt (AES-256-CBC, HMAC-SHA256) im Ordner.
+// Der Schlüssel steht hinter dem # im Link und wird nie an den Server geschickt. Nie ins Repo schreiben!
+const text=document.getElementById('text'),liste=document.getElementById('liste');
+const PLAY='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>';
+const PAUSE='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';
+const ton=new Audio();ton.preload='auto';
+let songs=[],aktiv=-1,zieht=false;
+const zeit=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'';
+
+const stelle=(r,v)=>{r.value=v;r.style.setProperty('--p',v/10+'%');};
+
+async function schluessel(){
+  const roh=location.hash.slice(1);
+  if(!/^[A-Za-z0-9_-]{43}$/.test(roh))throw new Error('link');
+  const b=Uint8Array.from(atob(roh.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const teil=async(name)=>crypto.subtle.digest('SHA-256',new Uint8Array([...b,...new TextEncoder().encode(name)]));
+  return {
+    lesen:await crypto.subtle.importKey('raw',await teil('enc'),'AES-CBC',false,['decrypt']),
+    pruefen:await crypto.subtle.importKey('raw',await teil('mac'),{name:'HMAC',hash:'SHA-256'},false,['verify'])
+  };
+}
+async function lade(name,key){
+  const r=await fetch(name,{cache:'no-cache'});
+  if(!r.ok)throw new Error('netz');
+  const d=await r.arrayBuffer();
+  const inhalt=d.slice(0,-32);
+  if(!await crypto.subtle.verify('HMAC',key.pruefen,d.slice(-32),inhalt))throw new Error('link');
+  return crypto.subtle.decrypt({name:'AES-CBC',iv:inhalt.slice(0,16)},key.lesen,inhalt.slice(16));
+}
+function zeichne(){
+  songs.forEach((s,i)=>{
+    const laeuft=i===aktiv&&!ton.paused;
+    s.li.classList.toggle('aktiv',i===aktiv);
+    s.knopf.innerHTML=laeuft?PAUSE:PLAY;
+    s.knopf.setAttribute('aria-label',(laeuft?'Pause: ':'Abspielen: ')+s.titel);
+  });
+}
+function spiele(i){
+  const s=songs[i];
+  if(!s||!s.url)return;
+  if(i!==aktiv){
+    if(aktiv>=0)songs[aktiv].zeit.textContent=zeit(songs[aktiv].dauer);
+    aktiv=i;ton.src=s.url;stelle(s.regler,0);
+    if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.titel,artist:'Lotti'});
+    ton.play().catch(zeichne);
+  }else if(ton.paused)ton.play().catch(zeichne);else ton.pause();
+  zeichne();
+}
+ton.addEventListener('play',zeichne);
+ton.addEventListener('pause',zeichne);
+ton.addEventListener('timeupdate',()=>{
+  const s=songs[aktiv];if(!s||zieht)return;
+  stelle(s.regler,ton.duration?ton.currentTime/ton.duration*1000:0);
+  s.regler.setAttribute('aria-valuetext',zeit(ton.currentTime));
+  s.zeit.textContent=zeit(ton.currentTime);
+});
+ton.addEventListener('ended',()=>{if(aktiv+1<songs.length&&songs[aktiv+1].url)spiele(aktiv+1);else zeichne();});
+
+async function start(){
+  try{
+    const key=await schluessel();
+    const info=JSON.parse(new TextDecoder().decode(await lade('info.bin',key)));
+    text.textContent=info.text;
+    songs=info.songs.map((s,i)=>{
+      const li=document.createElement('li'),z=document.createElement('div'),k=document.createElement('button'),t=document.createElement('div'),u=document.createElement('span'),n=document.createElement('span'),r=document.createElement('input');
+      z.className='zeile';k.className='knopf';k.type='button';k.disabled=true;t.className='titel';t.textContent=s.titel;
+      if(s.zusatz){const m=document.createElement('small');m.textContent=s.zusatz;t.append(m);}
+      u.className='zeit';u.textContent='lädt …';
+      r.type='range';r.min=0;r.max=1000;r.value=0;r.setAttribute('aria-label','Position in '+s.titel);
+      const setze=()=>{if(ton.duration)ton.currentTime=r.value/1000*ton.duration;};
+      r.addEventListener('input',()=>{zieht=true;stelle(r,r.value);u.textContent=zeit(r.value/1000*s.dauer);});
+      r.addEventListener('change',()=>{setze();zieht=false;});
+      k.addEventListener('click',()=>spiele(i));
+      n.className='nr';n.textContent=String(i+1).padStart(2,'0')+'.';z.append(n,k,t,u);li.append(z,r);liste.append(li);
+      return {...s,li,knopf:k,regler:r,zeit:u,url:''};
+    });
+    zeichne();
+    for(const s of songs){
+      try{
+        s.url=URL.createObjectURL(new Blob([await lade(s.datei,key)],{type:'audio/mp4'}));
+        s.knopf.disabled=false;s.zeit.textContent=zeit(s.dauer);
+      }catch{s.zeit.textContent='nicht geladen, bitte Seite neu laden';}
+    }
+  }catch(e){
+    text.textContent=e.message==='link'
+      ?'Dieser Link ist unvollständig. Bitte öffne ihn genau so, wie du ihn bekommen hast.'
+      :'Die Songs konnten nicht geladen werden. Bitte prüfe die Verbindung und lade die Seite neu.';
+  }
+}
+addEventListener('hashchange',()=>location.reload());
+start();
+</script>
+</body>
+</html>

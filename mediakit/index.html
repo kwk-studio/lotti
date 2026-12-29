@@ -19,7 +19,7 @@ body{min-height:100svh;display:flex;justify-content:center}
 .grund{position:fixed;inset:-60px;z-index:-1;background:var(--ink);overflow:hidden}
 .grund::before{content:"";position:absolute;inset:0;background:url(../genausoangst/lotti.jpg) 46% 20%/cover;filter:blur(44px) saturate(.8);opacity:.55}
 .grund::after{content:"";position:absolute;inset:0;background:rgba(20,8,12,.86)}
-main{width:100%;max-width:520px;padding:0 16px max(24px,env(safe-area-inset-bottom))}
+main{width:100%;padding:0 16px max(24px,env(safe-area-inset-bottom))}
 .foto{display:block;width:calc(100% + 32px);max-width:none;height:clamp(300px,48svh,460px);margin:0 -16px;object-fit:cover;object-position:44% 0;--m:linear-gradient(180deg,#000 0,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
 h1{position:relative;margin:-92px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em}
 h1 span{display:block}
@@ -56,7 +56,19 @@ li a.tl{display:inline;padding:0;font-size:inherit;text-decoration:underline;tex
 .haupt{display:flex;align-items:center;justify-content:center;min-height:56px;margin:26px 0 0;padding:12px 18px;background:var(--ow);color:var(--ink);font-size:18px;font-weight:700;text-decoration:none}
 a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
 .credit{margin:18px 4px 0;font-size:13px;color:var(--kh)}
-@media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
+@media(min-width:480px) and (max-width:759.98px){
+main{--p:5.5vw;padding:0 var(--p) 40px}
+.foto,.bild,.remix{width:calc(100% + 2*var(--p));margin-left:calc(-1*var(--p));margin-right:calc(-1*var(--p))}
+.foto{height:clamp(420px,72vw,620px);object-position:50% 10%}
+h1{margin:-17vw 0 0 -.03em;font-size:26vw}
+.von{font-size:clamp(24px,4.6vw,32px)}
+.satz{margin-top:64px;font-size:clamp(56px,11vw,80px)}
+.bio{font-size:18px}
+.bild{height:62vw;object-fit:cover;margin-top:48px}
+.remix img{height:70vw;object-fit:cover}
+.gross b{font-size:52px}
+.ideen{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+}
 @media(min-width:760px){
 body{display:block}
 main{max-width:none;padding:0 0 64px;--r:max(5vw,calc((100vw - 1240px)/2));--l:clamp(32px,5vw,80px)}

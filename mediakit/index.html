@@ -19,7 +19,7 @@ body{min-height:100svh;display:flex;justify-content:center}
 .grund{position:fixed;inset:-60px;z-index:-1;background:var(--ink);overflow:hidden}
 .grund::before{content:"";position:absolute;inset:0;background:url(../genausoangst/lotti.jpg) 46% 20%/cover;filter:blur(44px) saturate(.8);opacity:.55}
 .grund::after{content:"";position:absolute;inset:0;background:rgba(20,8,12,.86)}
-main{width:100%;max-width:460px;padding:0 16px max(24px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:520px;padding:0 16px max(24px,env(safe-area-inset-bottom))}
 .foto{display:block;width:calc(100% + 32px);max-width:none;height:clamp(300px,48svh,460px);margin:0 -16px;object-fit:cover;object-position:44% 0;--m:linear-gradient(180deg,#000 0,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
 h1{position:relative;margin:-92px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em}
 h1 span{display:block}
@@ -57,18 +57,61 @@ li a.tl{display:inline;padding:0;font-size:inherit;text-decoration:underline;tex
 a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
 .credit{margin:18px 4px 0;font-size:13px;color:var(--kh)}
 @media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
-@media(min-width:700px){body{align-items:center}main{padding:0 16px 32px}}
+@media(min-width:760px){
+body{display:block}
+main{max-width:none;padding:0 0 64px;--r:max(5vw,calc((100vw - 1240px)/2));--l:clamp(32px,5vw,80px)}
+section{padding:0 var(--r);margin-top:clamp(72px,9vw,128px)}
+section>:first-child,section>div>:first-child{margin-top:0}
+.kopf{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(460px,84svh,860px);margin:0;overflow:hidden}
+.foto{position:absolute;top:0;right:0;width:68%;height:100%;margin:0;object-position:50% 12%;--m:linear-gradient(180deg,#000 62%,transparent);--s:linear-gradient(90deg,transparent,#000 34%);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}
+h1{margin:0 0 0 -.03em;font-size:clamp(150px,21vw,320px);line-height:.8}
+.von{margin:24px 0 0;font-size:clamp(24px,2.6vw,36px)}
+.kopf+section{margin-top:clamp(56px,6vw,88px)}
+.paar,.musik,.marke{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--l);align-items:start}
+.satz{margin:0;font-size:clamp(48px,6.2vw,92px);line-height:.95}
+.bio{margin-left:0;margin-right:0;font-size:clamp(17px,1.45vw,20px);max-width:34em}
+h2:not(.satz){margin-left:0}
+.musik{grid-template-rows:auto auto auto 1fr}
+.musik>*{grid-column:1}
+.musik .remix{grid-column:2;grid-row:1/-1;margin:0}
+.foto-links,.foto-rechts{align-items:stretch}
+.bild{width:100%;height:100%;min-height:380px;margin:0;object-fit:cover}
+.foto-rechts .bild{grid-column:2;grid-row:1}
+.foto-rechts>div{grid-column:1;grid-row:1;align-self:center}
+.foto-rechts>div>:first-child{margin-top:0}
+.marke{grid-template-rows:auto auto auto auto 1fr}
+.marke>*{grid-column:1}
+.marke .formate{grid-column:1/-1;grid-row:3;margin-top:56px}
+.marke .satz{grid-row:1/3}
+.marke>.bio{grid-column:2;grid-row:1/3;margin:0;align-self:end}
+.marke .ideen{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--l)}
+.marke .haupt{justify-self:start;margin-top:40px;padding:12px 32px}
+.marke .credit{margin-left:0}
+}
+@media(min-width:1100px){
+.marke .ideen{grid-template-columns:repeat(3,1fr)}
+.ideen li{padding:22px 4px}
+.gross b{font-size:56px}
+.gross div{padding:22px 4px}
+}
+@media(hover:hover){.haupt:hover,li a:hover span,.remix:hover span{background:#fff}li a:hover{color:#fff}}
 </style>
 </head>
 <body>
 <div class="grund" aria-hidden="true"></div>
 <main>
+<section class="kopf">
   <img class="foto" src="../genausoangst/lotti.jpg" width="1440" height="1080" alt="Lotti mit langen dunklen Haaren, Silberschmuck und gehäkeltem Oberteil">
   <h1>Lotti</h1>
   <p class="von">Songwriterin, Artist, Creatorin<br><span id="summe"></span> Follower</p>
+</section>
+<section class="paar">
+<div>
   <h2 class="satz">2027 gehört ihr.</h2>
   <p class="bio">Silberschmuck, lange Nägel, Make-up passend zum Outfit. Bei Lotti ist der Look immer komplett. Sie kommt aus dem Copywriting und macht jetzt Musik. 2026 lag zwischen Kamera und Studio, 2027 erscheint ihr Solodebüt.</p>
   <p class="bio">130K schauen zu. Bekannt aus Princess Charming 2025.</p>
+</div>
+<div>
   <h2>Themen</h2>
   <ul class="ideen">
     <li><b>Lifestyle</b>Geschichten aus ihrem Leben, direkt in die Kamera. Viel Yapping.</li>
@@ -76,6 +119,9 @@ a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
     <li><b>Couple Content</b>Queer Love im Alltag. Ihre Freundin ist fester Teil des Accounts.</li>
     <li><b>Diabetes Typ 1</b>Gehört zum Alltag, also auch zum Content.</li>
   </ul>
+</div>
+</section>
+<section class="musik">
   <h2 class="satz">No Small Talk.</h2>
   <p class="bio">Queeres Leben, Gewalt gegen Frauen, chronische Krankheit. Lotti spricht darüber, direkt und ohne Pathos.</p>
   <a class="remix" href="https://www.instagram.com/verifiziert/reel/DhaK9pKg-Qi/"><img src="../genausoangst/cover.jpg" width="640" height="640" loading="lazy" alt="Cover: ich hab genauso angst wie du, Schlüsselbund vor einer leeren Rolltreppe"><span>Video ansehen</span></a>
@@ -85,14 +131,23 @@ a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
     <li><a href="https://www.instagram.com/lottikappes/reel/DhdeKNsyZpz/">Lottis Reel dazu <span>Ansehen</span></a></li>
     <li><a href="https://open.spotify.com/artist/3iHJBP1u63bTYP6qWk12Eu">Spotify-Profil <span>Ansehen</span></a></li>
   </ul>
+</section>
+<section class="paar">
   <h2 class="satz">SC<span style="text-transform:none">i</span>SSORS.<br>Sold out.</h2>
+<div>
   <p class="bio">FLINTA* only, Köln. Lottis eigene Partyreihe mit @marlenerosaa. Bouncy Techno, Trance, Pop. Drei ausverkaufte Nächte 2026, zuletzt mit Bonnie Strange. Next: 12.03.2027.</p>
   <ul>
     <li><a href="https://www.instagram.com/scissors.party/">SCiSSORS auf Instagram <span>Ansehen</span></a></li>
     <li><a href="https://www.instagram.com/scissors.party/reel/DhDq5ZhIXcu/">Aftermovie Dezember <span>Ansehen</span></a></li>
   </ul>
+</div>
+</section>
+<section class="paar">
+<div>
   <h2 id="stand"></h2>
   <ul id="kanaele"></ul>
+</div>
+<div>
   <h2>Instagram, 25.11. bis 25.12.2026</h2>
   <div class="gross">
     <div><b>14,4 Mio.</b><span>Aufrufe</span></div>
@@ -101,7 +156,11 @@ a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
     <div><b>2,5 Mio.</b><span>Aufrufe mit Storys</span></div>
   </div>
   <p class="bio">83 % der Aufrufe kommen von außerhalb der eigenen Community.</p>
+</div>
+</section>
+<section class="paar foto-links">
   <img class="bild" src="lotti-7944.jpg" width="1290" height="968" loading="lazy" alt="Lotti sitzt in Häkelkleid und Boots auf einem Stuhl">
+<div>
   <h2>Community auf Instagram</h2>
   <ul>
     <li class="zeile balken" style="--w:93.7%">Frauen <b>93,7 %</b></li>
@@ -115,7 +174,11 @@ a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
     <li class="zeile"><span>Stärkste Story<small>über 40 Storys mit mehr als 20K Aufrufen</small></span> <b>56,8K</b></li>
     <li class="zeile"><span>Link-Klicks<small>stärkste Story</small></span> <b>1.476</b></li>
   </ul>
+</div>
+</section>
+<section class="paar foto-rechts">
   <img class="bild" src="lotti-7948.jpg" width="1290" height="968" loading="lazy" alt="Nahaufnahme: Arm mit Diabetes-Sensor, Silberschmuck und langen Nägeln">
+<div>
   <h2>TikTok</h2>
   <ul>
     <li class="zeile"><span>Likes insgesamt</span> <b>5,1 Mio.</b></li>
@@ -124,8 +187,12 @@ a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
   </ul>
   <h2>Bisherige Koops</h2>
   <p class="marken">Philips OneBlade, Naomi Jon, Amorelie, Naturana, OMHU Copenhagen</p>
+</div>
+</section>
+<section class="marke">
   <h2 class="satz">Lotti x Brand</h2>
   <p class="bio">Kampagnen aus Lottis Welt: Musik, Mode, Nachtleben, Community. Konzept und Creative Direction von KWK Studio.</p>
+<div class="formate">
   <h2>Formate</h2>
   <ol class="ideen">
     <li><b>Get Ready With Me x Brand</b>Make-up, Fashion oder Schmuck als Teil des Looks, eingebaut in eine Story aus ihrem Leben.</li>
@@ -138,8 +205,10 @@ a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
     <li><b>Diabaddie Diaries</b>Diabetes Typ 1, erzählt als Serie.</li>
     <li><b>Shared Causes</b>Aktionen für Frauenrechte, queere Sichtbarkeit und Tierschutz, mit Spendenanteil.</li>
   </ol>
+</div>
   <a class="haupt" href="mailto:lotti@kwk-studio.com?subject=Anfrage%20Lotti">Kooperation anfragen</a>
   <p class="credit">Management: KWK Studio, lotti@kwk-studio.com<br>Fotos: @duanataru</p>
+</section>
 </main>
 <script>
 // Feste Zahlen als Rückfall. Mit DATEN holt die Seite die aktuellen Zahlen aus dem Portal

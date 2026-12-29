@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lotti – Media Kit</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Lotti Kappes, Creator und Artist. Kontakt: KWK Studio.">
+<meta name="theme-color" content="#0C0507">
+<link rel="preload" href="../schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(../schrift/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../schrift/instrument-serif.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{--ow:#F2F4F5;--ink:#0C0507;--kh:#BDB2B5;--kante:rgba(226,233,238,.2)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--ink);color:var(--ow);font-family:Archivo,Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;justify-content:center}
+.grund{position:fixed;inset:-60px;z-index:-1;background:var(--ink);overflow:hidden}
+.grund::before{content:"";position:absolute;inset:0;background:url(../genausoangst/lotti.jpg) 46% 20%/cover;filter:blur(44px) saturate(.8);opacity:.55}
+.grund::after{content:"";position:absolute;inset:0;background:rgba(20,8,12,.86)}
+main{width:100%;max-width:460px;padding:0 16px max(24px,env(safe-area-inset-bottom))}
+.foto{display:block;width:calc(100% + 32px);max-width:none;height:clamp(300px,48svh,460px);margin:0 -16px;object-fit:cover;object-position:44% 0;--m:linear-gradient(180deg,#000 0,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
+h1{position:relative;margin:-92px 4px 0;font-weight:900;font-stretch:75%;font-size:clamp(68px,22vw,96px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{display:block}
+.von{margin:10px 4px 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(19px,6.1vw,24px);line-height:1.15;color:#dccfd3}
+ul{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--kante)}
+li{border-bottom:1px solid var(--kante)}
+li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 4px;color:var(--ow);text-decoration:none;font-size:18px;font-weight:500}
+li a span{font-size:14px;padding:9px 15px;background:var(--ow);color:var(--ink)}
+h2{margin:30px 4px 0;font-size:15px;font-weight:400;color:var(--kh)}
+h2+ul{margin-top:10px}
+li a b{font-weight:500;font-size:24px;font-variant-numeric:tabular-nums}
+.bio{margin:20px 4px 0;font-size:17px;line-height:1.5;color:#e4dade}
+.gross{margin:10px 0 0;border-top:1px solid var(--kante);display:grid;grid-template-columns:1fr 1fr}
+.gross div{padding:16px 4px;border-bottom:1px solid var(--kante)}
+.gross div:nth-child(even){padding-left:16px;border-left:1px solid var(--kante)}
+.gross b{display:block;font-weight:800;font-stretch:75%;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.gross span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--kh)}
+.marken{margin:10px 0 0;padding:16px 4px;border-top:1px solid var(--kante);border-bottom:1px solid var(--kante);font-size:20px;font-weight:500;line-height:1.45}
+.zeile{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:10px 4px;font-size:17px;line-height:1.3}
+.zeile b{font-weight:500;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zeile small{display:block;margin-top:2px;font-size:14px;color:var(--kh)}
+.balken{position:relative}
+.balken::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:var(--w);background:var(--ow)}
+.haupt{display:flex;align-items:center;justify-content:center;min-height:56px;margin:26px 0 0;padding:12px 18px;background:var(--ow);color:var(--ink);font-size:18px;font-weight:700;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ow);outline-offset:3px}
+.credit{margin:18px 4px 0;font-size:13px;color:var(--kh)}
+@media(min-width:480px){.foto{--s:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-image:var(--m),var(--s);-webkit-mask-composite:source-in;mask-image:var(--m),var(--s);mask-composite:intersect}}
+@media(min-width:700px){body{align-items:center}main{padding:0 16px 32px}}
+</style>
+</head>
+<body>
+<div class="grund" aria-hidden="true"></div>
+<main>
+  <img class="foto" src="../genausoangst/lotti.jpg" width="1440" height="1080" alt="Lotti mit langen dunklen Haaren, Silberschmuck und gehäkeltem Oberteil">
+  <h1>Lotti</h1>
+  <p class="von">Creator und Artist, <span id="summe"></span> Follower</p>
+  <p class="bio">Lotti macht Musik, war 2025 bei Princess Charming dabei und hostet die FLINTA*-Party SCiSSORS in Köln. Auf Social Media zeigt sie ihren Alltag: queer, laut und mit Diabetes Typ 1.</p>
+  <h2 id="stand"></h2>
+  <ul id="kanaele"></ul>
+  <h2>Instagram, 25.11. bis 25.12.2026</h2>
+  <div class="gross">
+    <div><b>14,4 Mio.</b><span>Aufrufe</span></div>
+    <div><b>2,5 Mio.</b><span>erreichte Konten</span></div>
+    <div><b>9 Mio.</b><span>Aufrufe mit Reels</span></div>
+    <div><b>2,5 Mio.</b><span>Aufrufe mit Storys</span></div>
+  </div>
+  <h2>Community auf Instagram</h2>
+  <ul>
+    <li class="zeile balken" style="--w:93.7%">Frauen <b>93,7 %</b></li>
+    <li class="zeile balken" style="--w:71.2%">18 bis 34 Jahre <b>71,2 %</b></li>
+    <li class="zeile balken" style="--w:95.3%"><span>Deutschland, Österreich, Schweiz<small>Top-Städte: Berlin, Köln, Hamburg, Wien</small></span> <b>95,3 %</b></li>
+  </ul>
+  <h2>Reels und Storys auf Instagram</h2>
+  <ul>
+    <li class="zeile"><span>Diabaddie Diaries: Sensorwechsel<small>Reel, 118K Likes</small></span> <b>1,2 Mio.</b></li>
+    <li class="zeile"><span>Diabetes-Alltag: Unterzuckerung<small>Reel, 23,4K Likes</small></span> <b>696K</b></li>
+    <li class="zeile"><span>Anzeigen<small>Aufrufe pro Reel, Dezember</small></span> <b>82K–150K</b></li>
+    <li class="zeile"><span>Stärkste Story<small>über 40 Storys mit mehr als 20K Aufrufen</small></span> <b>56,8K</b></li>
+    <li class="zeile"><span>Link-Klicks<small>stärkste Story</small></span> <b>1.476</b></li>
+  </ul>
+  <h2>TikTok</h2>
+  <ul>
+    <li class="zeile"><span>Likes insgesamt</span> <b>5,1 Mio.</b></li>
+    <li class="zeile"><span>Aufrufe in neun Tagen<small>14 Videos, 20. bis 28. Dezember</small></span> <b>759K</b></li>
+    <li class="zeile"><span>Stärkstes neues Video<small>Diabetes-Alltag</small></span> <b>172K</b></li>
+  </ul>
+  <h2>Bisherige Koops</h2>
+  <p class="marken">Philips OneBlade, Naomi Jon, Amorelie, Naturana, OMHU Copenhagen</p>
+  <h2>Musik</h2>
+  <ul>
+    <li><a href="../genausoangst/">ich hab genauso angst wie du (remix) <span>Anhören</span></a></li>
+    <li><a href="https://open.spotify.com/artist/3iHJBP1u63bTYP6qWk12Eu">Spotify-Profil <span>Ansehen</span></a></li>
+  </ul>
+  <a class="haupt" href="mailto:hello@kwk-studio.com?subject=Anfrage%20Lotti">Kooperation anfragen</a>
+  <p class="credit">Management: KWK Studio, hello@kwk-studio.com<br>Foto: @duanataru</p>
+</main>
+<script>
+// Feste Zahlen als Rückfall. Mit DATEN holt die Seite die aktuellen Zahlen aus dem Portal
+// (nur wenn dort unter Talente „Media Kit öffentlich“ = ja steht).
+const DATEN='';
+const STAND='Dezember 2026';
+const KANAELE=[
+  {name:'Instagram',zahl:74357,url:'https://www.instagram.com/lottikappes/'},
+  {name:'TikTok',zahl:55656,url:'https://www.tiktok.com/@lottikappes'},
+  {name:'YouTube',zahl:285,url:'https://www.youtube.com/@lottikappes'},
+  {name:'Twitch',zahl:47,url:'https://www.twitch.tv/lottikappes'},
+];
+// Kanäle unter dieser Größe werden nicht gezeigt und nicht mitgezählt.
+const AB=1000;
+const $=id=>document.getElementById(id),kurz=n=>n>=1000?(n/1000).toLocaleString('de-DE',{maximumFractionDigits:1})+'K':String(n);
+function zeichne(stand){
+  const z=KANAELE.filter(k=>k.zahl>=AB);
+  $('stand').textContent='Follower, Stand '+stand;
+  $('summe').textContent=kurz(z.reduce((a,k)=>a+k.zahl,0));
+  $('kanaele').replaceChildren(...z.map(k=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b');a.href=k.url;b.textContent=kurz(k.zahl);a.append(k.name,b);li.append(a);return li}));
+}
+zeichne(STAND);
+if(DATEN)fetch(DATEN).then(r=>r.json()).then(d=>{let neu=false;for(const k of KANAELE)if(d.follower&&d.follower[k.name]>0){k.zahl=d.follower[k.name];neu=true}
+  if(neu)zeichne(new Date().toLocaleDateString('de-DE',{month:'long',year:'numeric'}))}).catch(()=>{});
+</script>
+</body>
+</html>
